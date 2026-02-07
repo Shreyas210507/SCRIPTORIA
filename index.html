@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scriptoria | Premium AI Studio</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="bg-animate"></div>
+
+    <div id="landing-page">
+        <h1 class="landing-title">SCRIPTORIA</h1>
+        <p class="landing-subtitle">The Future of Cinema Starts Here</p>
+
+        <input type="text" id="directorNameInput" class="name-input" placeholder="Enter Director Name" autocomplete="off">
+        <button class="enter-btn" onclick="enterStudio()">Enter Studio</button>
+    </div>
+
+    <div id="main-app">
+
+        <div class="header-row">
+            <div class="logo-small">SCRIPTORIA</div>
+            <div class="user-welcome">Director <span id="displayDirectorName">Guest</span></div>
+        </div>
+
+        <div class="input-area">
+            <textarea id="idea" placeholder="Logline: A time traveler tries to save the Titanic, but falls in love with the iceberg..."></textarea>
+
+            <div class="settings-col">
+                <select id="toneSelect">
+                    <option value="cinematic">🎬 Cinematic</option>
+                    <option value="noir">🕵️‍♂️ Noir / Mystery</option>
+                    <option value="horror">🩸 Horror</option>
+                    <option value="comedy">😂 Comedy</option>
+                    <option value="scifi">🚀 Sci-Fi</option>
+                </select>
+
+                <div class="stats-box" id="stats">
+                    0 Words<br>0 Pages
+                </div>
+            </div>
+        </div>
+
+        <div class="control-panel">
+            <button class="action-btn btn-outline" onclick="generate('outline')">Outline</button>
+            <button class="action-btn btn-script" onclick="generate('script')">Script</button>
+            <button class="action-btn btn-scenes" onclick="generate('scenes')">Scenes</button>
+            <button class="action-btn btn-chars" onclick="generate('characters')">Cast</button>
+            <button class="action-btn btn-sound" onclick="generate('sound')">🎵 Sound</button>
+            <button class="action-btn btn-regen" onclick="regenerate()">↻ Retry</button>
+        </div>
+
+        <div id="output" class="output-window">
+            // SYSTEM READY...
+            // WAITING FOR INPUT...
+        </div>
+
+        <div class="export-bar">
+            <span>Export Format:</span>
+            <button class="dl-btn" onclick="downloadDOCX()">📄 Word (DOCX)</button>
+            <button class="dl-btn" onclick="downloadPDF()">📑 PDF</button>
+            <button class="dl-btn" onclick="downloadTXT()">📝 Text</button>
+        </div>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
